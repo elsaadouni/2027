@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#04060f">
 <title>خيط النور ٢٠٢٧ — من محمد السعدوني</title>
-<meta name="description" content="٢٠٢٧: نضحك بسرعة، نسامح بدري، ونحب الناس وهي موجودة 🤍 — هدية من محمد السعدوني">
+<meta name="description" content="٢٠٢٧: نضحك بسرعة 😄، نسامح بدري 🕊️، ونحب الناس وهي موجودة 🫂 — ونقولهم كده. ✨ — هدية من محمد السعدوني">
 <meta name="thumbnail" content="https://2027.elsaadouni.com/preview.jpg">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Mohamed Elsaadouni">
 <meta property="og:locale" content="ar_EG">
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:title" content="كل سنة وإنتم طيبين ٢٠٢٧ · محمد السعدوني">
-<meta property="og:description" content="٢٠٢٧: نضحك بسرعة، نسامح بدري، ونحب الناس وهي موجودة 🤍 · Laugh sooner, forgive earlier, love people while they're here.">
+<meta property="og:description" content="٢٠٢٧: نضحك بسرعة 😄، نسامح بدري 🕊️، ونحب الناس وهي موجودة 🫂 — ونقولهم كده. ✨ · 2027: laugh sooner 😄, forgive earlier 🕊️, love people while they're here 🫂 — and tell them so. ✨">
 <meta property="og:image" content="https://2027.elsaadouni.com/preview.jpg">
 <meta property="og:image:secure_url" content="https://2027.elsaadouni.com/preview.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -22,7 +22,7 @@
 <meta property="og:url" content="https://2027.elsaadouni.com/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="كل سنة وإنتم طيبين ٢٠٢٧ · محمد السعدوني">
-<meta name="twitter:description" content="نضحك بسرعة، نسامح بدري، ونحب الناس وهي موجودة 🤍 · Laugh sooner, forgive earlier, love people while they're here.">
+<meta name="twitter:description" content="٢٠٢٧: نضحك بسرعة 😄، نسامح بدري 🕊️، ونحب الناس وهي موجودة 🫂 — ونقولهم كده. ✨ · 2027: laugh sooner 😄, forgive earlier 🕊️, love people while they're here 🫂 — and tell them so. ✨">
 <meta name="twitter:image" content="https://2027.elsaadouni.com/preview.jpg">
 <link rel="canonical" href="https://2027.elsaadouni.com/">
 <style>
@@ -1258,26 +1258,41 @@
       lg.addColorStop(0,"rgba(232,197,122,0)"); lg.addColorStop(.5,"rgba(232,197,122,.85)"); lg.addColorStop(1,"rgba(232,197,122,0)");
       x.fillStyle = lg; x.fillRect(220, 452, 640, 1.5);
 
+      /* --- auto-fit helper: shrink the font until the line fits the card --- */
+      function fitFont(txt, maxW, make, start, min){
+        var f = start;
+        while (f > min){ x.font = make(f); if (x.measureText(txt).width <= maxW) break; f -= 1; }
+        x.font = make(f);
+        return f;
+      }
+      var fAr = (lang === "ar");
+      var mkMain = function(f){ return fAr ? ("600 " + f + "px Amiri, 'Traditional Arabic', serif")
+                                          : ("italic 500 " + f + "px Georgia, serif"); };
+      var mkSub  = function(f){ return fAr ? ("400 " + f + "px Amiri, 'Traditional Arabic', serif")
+                                          : ("400 " + f + "px Georgia, serif"); };
+      var mkTeas = function(f){ return fAr ? ("400 " + f + "px Amiri, 'Traditional Arabic', serif")
+                                          : ("italic 400 " + f + "px Georgia, serif"); };
+
       /* main line */
       x.fillStyle = "#fffaf0";
-      x.font = (lang === "ar") ? "600 52px Amiri, 'Traditional Arabic', serif" : "italic 500 50px Georgia, serif";
       var line = (audience === "family")
         ? (lang === "ar" ? "كل سنة وإنتم طيبين" : "Happy New Year to the ones who carried the year")
         : (lang === "ar" ? "كل سنة وإنتم الدفا" : "Happy New Year, you're the warmth");
+      fitFont(line, 910, mkMain, fAr ? 52 : 50, 26);
       x.fillText(line, 540, 560);
 
       /* sub line */
       x.fillStyle = "rgba(243,236,224,.86)";
-      x.font = (lang === "ar") ? "400 36px Amiri, 'Traditional Arabic', serif" : "400 33px Georgia, serif";
       var sub = (lang === "ar") ? "١٢ فانوس · ١٢ أمنية · سنة كاملة قدامنا" : "12 lanterns · 12 wishes · a whole year ahead";
+      fitFont(sub, 900, mkSub, fAr ? 36 : 33, 20);
       x.fillText(sub, 540, 640);
 
       /* wishes teaser */
       x.fillStyle = "rgba(143,215,207,.85)";
-      x.font = (lang === "ar") ? "400 30px Amiri, 'Traditional Arabic', serif" : "italic 400 28px Georgia, serif";
       var teaser = (lang === "ar")
-        ? "«نضحك بسرعة، نسامح بدري، ونحب الناس وهي موجودة»"
-        : "\"Laugh sooner, forgive earlier, love people while they're here.\"";
+        ? "«نضحك بسرعة 😄، نسامح بدري 🕊️، ونحب الناس وهي موجودة 🫂 — ونقولهم كده ✨»"
+        : "\"Laugh sooner 😄, forgive earlier 🕊️, love people while they're here 🫂 — and tell them so.\"";
+      fitFont(teaser, 930, mkTeas, fAr ? 25 : 24, 16);
       x.fillText(teaser, 540, 730);
 
       /* the name */
@@ -1676,5 +1691,5 @@
 
 </script>
 
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a72b5d495d08e70c',t:'MTc5ODc0MTkyMA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a72b5d495d08e70c',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a72b826b6ce1b157',t:'MTc5ODc0MzQ0MQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a72b826b6ce1b157',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
